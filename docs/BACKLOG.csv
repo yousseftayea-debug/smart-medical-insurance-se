@@ -1,0 +1,13 @@
+Task ID,Title,Owner,Priority,Status,Due date,Estimate hours,Milestone
+P1-01,Create team repository and invite collaborators,"يوسف طايع",High,Todo,2026-11-28,1.0,M1 - Demo and CI baseline
+P1-02,Set up and verify GitHub Actions workflow,"يوسف طايع",High,Todo,2026-11-28,0.5,M1 - Demo and CI baseline
+P1-03,Improve prediction result and validation UX,"يوسف طايع",High,Todo,2026-11-29,1.5,M2 - Reviewed team features and discussion
+P1-04,Add CSV export for prediction history,"شريف ياسر",High,Todo,2026-11-29,2.0,M2 - Reviewed team features and discussion
+P1-05,Test storing and retrieving history safely,"شريف ياسر",Medium,Todo,2026-11-29,1.0,M2 - Reviewed team features and discussion
+P1-06,Show changed customer fields in comparison,"أحمد علي",High,Todo,2026-11-29,2.0,M2 - Reviewed team features and discussion
+P1-07,Add comparison edge case tests,"أحمد علي",Medium,Todo,2026-11-29,1.0,M2 - Reviewed team features and discussion
+P1-08,Add smoker status chart to dashboard,"محمود عاطف",High,Todo,2026-11-29,2.0,M2 - Reviewed team features and discussion
+P1-09,Improve empty database dashboard behavior,"محمود عاطف",Medium,Todo,2026-11-29,1.0,M2 - Reviewed team features and discussion
+P1-10,Team integration and demo verification,"يوسف طايع، شريف ياسر، أحمد علي، محمود عاطف",High,Todo,2026-11-30,1.5,M2 - Reviewed team features and discussion
+P1-11,Rehearse GitHub Projects and PR walkthrough,"يوسف طايع، شريف ياسر، أحمد علي، محمود عاطف",High,Todo,2026-11-30,1.0,M2 - Reviewed team features and discussion
+P1-12,Investigate dashboard limiting summary to 1000 rows,"محمود عاطف",Low,Todo,2026-12-01,1.0,M2 - Reviewed team features and discussion

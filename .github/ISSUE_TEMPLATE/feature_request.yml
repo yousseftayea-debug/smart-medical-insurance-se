@@ -1,0 +1,25 @@
+name: Feature task
+labels: [enhancement]
+description: Track a real implementation task with acceptance criteria
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Feature goal
+      description: Describe what needs to be implemented or improved.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List clear checks before the Issue can be closed.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests / demo plan
+      description: How will you verify the feature?
+    validations:
+      required: true

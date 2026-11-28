@@ -1,0 +1,7 @@
+Current revised package checked locally on 2026-11-27.
+Command: python -m pytest -q
+Result: 26 passed.
+Python environment used for the local check: 3.13.5.
+App integration smoke: imported Gradio Blocks; 35/M/28.5/1/no/southeast returned $6,919.60; History, Compare and Dashboard callbacks returned outputs.
+The GitHub Actions file targets Python 3.11; its actual hosted CI run has NOT been executed in this local environment and must be verified on GitHub after pushing.
+The Team Project board, Issues, Pull Requests, and individual commits have NOT been created by the package.

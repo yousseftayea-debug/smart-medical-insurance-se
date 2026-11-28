@@ -1,0 +1,22 @@
+name: Bug report
+description: Record a bug with steps to reproduce
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
