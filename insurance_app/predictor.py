@@ -52,6 +52,16 @@ def validate_customer(age, sex, bmi, children, smoker, region):
     }
 
 
+def format_customer_summary(customer):
+    """Return a short Markdown summary of a validated customer profile."""
+    valid = validate_customer(**customer)
+    return (
+        f"**Profile used:** age {valid['age']}, {valid['sex']}, "
+        f"BMI {valid['bmi']:.1f}, {valid['children']} children, "
+        f"smoker: {valid['smoker']}, region: {valid['region']}"
+    )
+
+
 def predict(customer):
     """Predict yearly medical charges in dollars using the saved model."""
     valid = validate_customer(**customer)

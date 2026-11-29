@@ -1,6 +1,6 @@
 import pytest
 
-from insurance_app.predictor import load_model, predict, validate_customer
+from insurance_app.predictor import format_customer_summary, load_model, predict, validate_customer
 
 
 @pytest.fixture
@@ -36,3 +36,17 @@ def test_invalid_inputs_are_rejected(example, field, value):
     example[field] = value
     with pytest.raises(ValueError):
         validate_customer(**example)
+
+
+def test_format_customer_summary_shows_validated_values(example):
+    text = format_customer_summary(example)
+    assert 'age 35' in text
+    assert 'BMI 28.5' in text
+    assert 'region: southeast' in text
+    assert 'smoker: no' in text
+
+
+def test_format_customer_summary_rejects_invalid_age(example):
+    example['age'] = -1
+    with pytest.raises(ValueError, match='Age'):
+        format_customer_summary(example)
