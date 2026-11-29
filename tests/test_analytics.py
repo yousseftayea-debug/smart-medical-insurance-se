@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import pytest
 
-from insurance_app.analytics import get_summary, make_region_chart
+from insurance_app.analytics import get_summary, make_region_chart, make_smoker_chart
 from insurance_app.storage import save_prediction
 
 
@@ -14,6 +14,7 @@ def test_empty_database_has_zero_count(tmp_path):
     result = get_summary(tmp_path / 'empty.db')
     assert result['count'] == 0
     assert result['by_region'] == {}
+    assert result['by_smoker'] == {}
 
 
 def test_summary_calculations(tmp_path, sample):
@@ -38,3 +39,23 @@ def test_chart_is_created_for_empty_and_filled_data(tmp_path, sample):
     figure2 = make_region_chart(get_summary(db))
     assert len(figure2.axes[0].patches) == 1
     plt.close(figure2)
+
+
+def test_summary_groups_by_smoker(tmp_path, sample):
+    db = tmp_path / 'smoker.db'
+    save_prediction(sample, 100, db)
+    save_prediction(sample, 200, db)
+    save_prediction(dict(sample, smoker='yes'), 900, db)
+    assert get_summary(db)['by_smoker'] == {'no': 150, 'yes': 900}
+
+
+def test_smoker_chart_for_empty_and_filled_data(tmp_path, sample):
+    db = tmp_path / 'smoker_chart.db'
+    empty = make_smoker_chart(get_summary(db))
+    assert len(empty.axes[0].patches) == 0
+    plt.close(empty)
+    save_prediction(sample, 100, db)
+    save_prediction(dict(sample, smoker='yes'), 900, db)
+    filled = make_smoker_chart(get_summary(db))
+    assert len(filled.axes[0].patches) == 2
+    plt.close(filled)
