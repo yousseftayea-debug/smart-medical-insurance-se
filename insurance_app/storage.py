@@ -3,12 +3,18 @@
 Planned feature owner for Phase 1: شريف ياسر (Sherif Yasser).
 The app stores demonstration inputs only; do not enter real customer data.
 """
+import csv
 import os
 import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / 'data' / 'predictions.db'
+DEFAULT_EXPORT_DIR = ROOT / 'data' / 'exports'
+CSV_COLUMNS = [
+    'id', 'created_at', 'age', 'sex', 'bmi', 'children',
+    'smoker', 'region', 'predicted_charges',
+]
 
 
 def database_path():
@@ -73,3 +79,22 @@ def count_predictions(path=None):
     db_file = init_db(path)
     with sqlite3.connect(db_file) as conn:
         return conn.execute('SELECT COUNT(*) FROM predictions').fetchone()[0]
+
+
+def export_history_csv(output_path=None, limit=1000, path=None):
+    """Write recent predictions (newest first) to a CSV file and return its path.
+
+    Raises ValueError when there is nothing to export, so the UI can show
+    a clear message instead of an empty download.
+    """
+    records = get_history(limit=limit, path=path)
+    if not records:
+        raise ValueError('No saved predictions to export yet. Make a prediction first.')
+    out_file = Path(output_path) if output_path is not None else (
+        DEFAULT_EXPORT_DIR / 'prediction_history.csv')
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_file, 'w', newline='', encoding='utf-8') as handle:
+        writer = csv.DictWriter(handle, fieldnames=CSV_COLUMNS)
+        writer.writeheader()
+        writer.writerows(records)
+    return out_file

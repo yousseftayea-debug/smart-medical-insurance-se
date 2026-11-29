@@ -11,7 +11,7 @@ import pandas as pd
 from insurance_app.analytics import get_summary, make_region_chart
 from insurance_app.comparison import compare, comparison_message
 from insurance_app.predictor import predict, validate_customer
-from insurance_app.storage import get_history, init_db, save_prediction
+from insurance_app.storage import export_history_csv, get_history, init_db, save_prediction
 
 HISTORY_COLUMNS = [
     'ID', 'Created (UTC)', 'Age', 'Sex', 'BMI', 'Children',
@@ -55,6 +55,14 @@ def history_table():
         r['children'], r['smoker'], r['region'], round(r['predicted_charges'], 2),
     ] for r in records]
     return pd.DataFrame(rows, columns=HISTORY_COLUMNS)
+
+
+def on_export_history():
+    """Create a CSV of recent saved predictions for the History tab download."""
+    try:
+        return str(export_history_csv())
+    except ValueError as error:
+        raise gr.Error(str(error)) from error
 
 
 def on_compare(*values):
@@ -105,6 +113,9 @@ def create_app():
                     label='Prediction history', wrap=True,
                 )
                 hist_btn.click(history_table, outputs=hist_output)
+                export_btn = gr.Button('Download history as CSV')
+                export_file = gr.File(label='CSV export', interactive=False)
+                export_btn.click(on_export_history, outputs=export_file)
 
             with gr.Tab('3. Compare'):
                 gr.Markdown('Compare **two hypothetical profiles** side by side.')
