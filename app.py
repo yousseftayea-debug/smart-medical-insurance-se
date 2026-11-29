@@ -10,7 +10,7 @@ import pandas as pd
 
 from insurance_app.analytics import get_summary, make_region_chart, make_smoker_chart
 from insurance_app.comparison import compare, comparison_message
-from insurance_app.predictor import predict, validate_customer
+from insurance_app.predictor import format_customer_summary, predict, validate_customer
 from insurance_app.storage import export_history_csv, get_history, init_db, save_prediction
 
 HISTORY_COLUMNS = [
@@ -41,7 +41,11 @@ def on_predict(*values):
         customer = validate_customer(**make_customer(values))
         charges = predict(customer)
         save_prediction(customer, charges)
-        return f'### Estimated yearly charges: **${charges:,.2f}**\n\nSaved to local demo history.'
+        return (
+            f'### Estimated yearly charges: **${charges:,.2f}**\n\n'
+            f'{format_customer_summary(customer)}\n\n'
+            'Saved to local demo history.'
+        )
     except ValueError as error:
         raise gr.Error(str(error)) from error
 
