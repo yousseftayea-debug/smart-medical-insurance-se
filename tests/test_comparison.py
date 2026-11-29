@@ -1,6 +1,6 @@
 import pytest
 
-from insurance_app.comparison import compare, comparison_message
+from insurance_app.comparison import changed_fields, compare, comparison_message
 
 
 @pytest.fixture
@@ -27,3 +27,24 @@ def test_comparison_validates_both_scenarios(person):
     bad = dict(person, age=99)
     with pytest.raises(ValueError):
         compare(person, bad)
+
+
+def test_identical_profiles_have_no_changed_fields(person):
+    assert changed_fields(person, dict(person)) == []
+    assert 'No input differences' in comparison_message(compare(person, person))
+
+
+def test_changed_bmi_and_smoker_are_listed(person):
+    other = dict(person, bmi=35.0, smoker='yes')
+    assert changed_fields(person, other) == ['bmi', 'smoker']
+    message = comparison_message(compare(person, other))
+    assert 'Changed inputs: bmi, smoker' in message
+
+
+def test_bmi_rounding_is_not_a_real_change(person):
+    assert changed_fields(person, dict(person, bmi=28.501)) == []
+
+
+def test_changed_fields_rejects_invalid_scenario_b(person):
+    with pytest.raises(ValueError):
+        changed_fields(person, dict(person, region='mars'))
