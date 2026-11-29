@@ -8,7 +8,7 @@ import os
 import gradio as gr
 import pandas as pd
 
-from insurance_app.analytics import get_summary, make_region_chart
+from insurance_app.analytics import get_summary, make_region_chart, make_smoker_chart
 from insurance_app.comparison import compare, comparison_message
 from insurance_app.predictor import predict, validate_customer
 from insurance_app.storage import export_history_csv, get_history, init_db, save_prediction
@@ -79,6 +79,10 @@ def on_compare(*values):
 
 def dashboard_data():
     summary = get_summary()
+    if summary['count'] == 0:
+        empty = ('### No saved predictions yet\n'
+                 'Make a prediction in the **Predict** tab, then press Refresh statistics.')
+        return empty, make_region_chart(summary), make_smoker_chart(summary)
     metrics = (
         f"### Saved predictions: {summary['count']}\n"
         f"**Average:** ${summary['average']:,.2f}  |  "
@@ -86,7 +90,7 @@ def dashboard_data():
         f"**Highest:** ${summary['maximum']:,.2f}  |  "
         f"**Smoker scenarios:** {summary['smokers']}"
     )
-    return metrics, make_region_chart(summary)
+    return metrics, make_region_chart(summary), make_smoker_chart(summary)
 
 
 def create_app():
@@ -138,7 +142,8 @@ def create_app():
                 stats_btn = gr.Button('Refresh statistics')
                 stats_text = gr.Markdown('Press Refresh statistics to see the latest values.')
                 stats_plot = gr.Plot(label='Regional averages')
-                stats_btn.click(dashboard_data, outputs=[stats_text, stats_plot])
+                smoker_plot = gr.Plot(label='Smoker vs non-smoker averages')
+                stats_btn.click(dashboard_data, outputs=[stats_text, stats_plot, smoker_plot])
         gr.Markdown(
             'Model: existing Polynomial Regression trained for the ML coursework. '
             'Uses a local SQLite database. Do not enter real customer or patient information.'
