@@ -8,6 +8,7 @@ def test_predict_callback_saves_record(monkeypatch, tmp_path):
     ui = importlib.import_module('app')
     response = ui.on_predict(35, 'male', 28.5, 1, 'no', 'southeast')
     assert 'Estimated yearly charges' in response
+    assert 'Profile used' in response
     assert count_predictions() == 1
     assert len(ui.history_table()) == 1
 
