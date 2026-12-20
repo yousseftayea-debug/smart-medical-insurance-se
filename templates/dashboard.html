@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Smart Medical Insurance{% endblock %}
+{% block content %}
+<h1>Your dashboard</h1>
+{% if summary.count %}
+  <p class="lede">Saved predictions: {{ summary.count }}</p>
+  <dl class="stats">
+    <div><dt>Average estimate</dt><dd>${{ '{:,.0f}'.format(summary.average) }}</dd></div>
+    <div><dt>Lowest</dt><dd>${{ '{:,.0f}'.format(summary.minimum) }}</dd></div>
+    <div><dt>Highest</dt><dd>${{ '{:,.0f}'.format(summary.maximum) }}</dd></div>
+    <div><dt>Smoker profiles</dt><dd>{{ summary.smokers }}</dd></div>
+  </dl>
+  <div class="two-col even charts">
+    <figure><img src="data:image/png;base64,{{ charts.region }}" alt="Bar chart of average estimate by region"></figure>
+    <figure><img src="data:image/png;base64,{{ charts.smoker }}" alt="Bar chart of average estimate for smokers and non-smokers"></figure>
+  </div>
+{% else %}
+  <p class="empty-note"><strong>No saved predictions yet.</strong> <a href="{{ url_for('predict.index') }}">Make an estimate</a> and your numbers will appear here.</p>
+{% endif %}
+{% endblock %}
