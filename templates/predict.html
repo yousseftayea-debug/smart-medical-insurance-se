@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% from '_customer_fields.html' import customer_fields %}
+{% block content %}
+<h1>Estimate yearly medical charges</h1>
+<div class="two-col">
+  <form method="post" class="panel stack">
+    {{ customer_fields('', values) }}
+    <button type="submit" class="primary">Estimate and save</button>
+  </form>
+  {% if result %}
+    <section class="slip" aria-live="polite">
+      <p class="slip-label">Estimated yearly charges</p>
+      <p class="slip-figure">${{ '{:,.2f}'.format(result.charges) }}</p>
+      {% if result.customer.smoker == 'yes' %}<p class="slip-mark">Smoker</p>{% endif %}
+      <p class="slip-profile"><strong>Profile used:</strong>
+        age {{ result.customer.age }}, {{ result.customer.sex }}, BMI {{ '%.1f'|format(result.customer.bmi) }},
+        {{ result.customer.children }} children, smoker: {{ result.customer.smoker }}, region: {{ result.customer.region }}</p>
+      {% if result.what_ifs %}
+        <div class="what-ifs">
+          <p><strong>What changes this estimate</strong></p>
+          <ul>
+            {% for item in result.what_ifs %}
+              <li>{{ item.label }}: ${{ '{:,.0f}'.format(item.estimate) }}
+                ({{ '−' if item.difference < 0 else '+' }}${{ '{:,.0f}'.format(item.difference|abs) }})</li>
+            {% endfor %}
+          </ul>
+          <p class="muted">Same model with one input changed. Not medical advice.</p>
+        </div>
+      {% endif %}
+      <p class="muted">Saved.</p>
+    </section>
+  {% else %}
+    <section class="slip slip-empty">
+      <p class="slip-label">Estimated yearly charges</p>
+      <p class="slip-figure">$ —</p>
+      <p class="muted">Fill in the profile, then press Estimate and save.</p>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}
