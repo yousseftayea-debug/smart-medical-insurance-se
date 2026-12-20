@@ -19,7 +19,7 @@
           <a href="{{ url_for('compare.index') }}" {% if request.endpoint == 'compare.index' %}aria-current="page"{% endif %}>Compare</a>
           <a href="{{ url_for('dashboard.index') }}" {% if request.endpoint == 'dashboard.index' %}aria-current="page"{% endif %}>Dashboard</a>
           <form method="post" action="{{ url_for('auth.logout') }}" class="logout">
-            <span class="who">{{ g.user.username }}</span>
+            <a class="who" href="{{ url_for('account.index') }}" {% if request.endpoint == 'account.index' %}aria-current="page"{% endif %}>{{ g.user.username }}</a>
             <button type="submit" class="link-button">Log out</button>
           </form>
         {% else %}

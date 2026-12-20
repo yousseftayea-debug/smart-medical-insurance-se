@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Account · Smart Medical Insurance{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Your account</h1>
+  <p class="muted">Signed in as {{ g.user.username }}.</p>
+
+  <h2>Change password</h2>
+  <form method="post" action="{{ url_for('account.password') }}" class="panel stack">
+    <label>Current password <input type="password" name="current" required autocomplete="current-password"></label>
+    <label>New password <input type="password" name="new" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small></label>
+    <label>Repeat new password <input type="password" name="confirm" required minlength="8" autocomplete="new-password"></label>
+    <button type="submit" class="primary">Change password</button>
+  </form>
+
+  <h2>Delete account</h2>
+  <p>This deletes your account and every estimate you saved. It cannot be undone.</p>
+  <form method="post" action="{{ url_for('account.delete') }}" class="panel stack"
+        onsubmit="return confirm('Delete your account and all saved estimates?');">
+    <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
+    <button type="submit" class="danger">Delete my account</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,8 +1,4 @@
-"""User accounts for the web app: register, log in, look up.
-
-Phase 2 feature owner: شريف ياسر (Sherif Yasser).
-Passwords are never stored as text: only a salted hash (werkzeug.security).
-"""
+"""User accounts for the web app (Phase 2 owner: Sherif)."""
 import re
 import sqlite3
 
@@ -15,7 +11,6 @@ MIN_PASSWORD_LENGTH = 8
 
 
 def init_users(path=None):
-    """Create the users table, if it does not exist, and return the database file."""
     db_file = init_db(path)
     with sqlite3.connect(db_file) as conn:
         conn.execute('''
@@ -30,7 +25,6 @@ def init_users(path=None):
 
 
 def validate_new_user(username, password, confirm):
-    """Return a clean username; raise ValueError with a clear message otherwise."""
     username = (username or '').strip()
     if not USERNAME_PATTERN.match(username):
         raise ValueError('Username must be 3 to 30 letters, numbers or underscores.')
@@ -42,7 +36,6 @@ def validate_new_user(username, password, confirm):
 
 
 def create_user(username, password, path=None):
-    """Store a new user with a hashed password and return the new user id."""
     db_file = init_users(path)
     try:
         with sqlite3.connect(db_file) as conn:
@@ -51,12 +44,11 @@ def create_user(username, password, path=None):
                 (username, generate_password_hash(password)),
             )
             return cur.lastrowid
-    except sqlite3.IntegrityError as error:  # UNIQUE(username)
+    except sqlite3.IntegrityError as error:
         raise ValueError('That username is already taken.') from error
 
 
 def verify_user(username, password, path=None):
-    """Return the user as a dict if the password is right, otherwise None."""
     db_file = init_users(path)
     with sqlite3.connect(db_file) as conn:
         conn.row_factory = sqlite3.Row
@@ -68,9 +60,32 @@ def verify_user(username, password, path=None):
 
 
 def get_user(user_id, path=None):
-    """Return {'id', 'username'} for a user id, or None."""
     db_file = init_users(path)
     with sqlite3.connect(db_file) as conn:
         conn.row_factory = sqlite3.Row
         row = conn.execute('SELECT id, username FROM users WHERE id = ?', (user_id,)).fetchone()
     return dict(row) if row else None
+
+
+def change_password(user_id, current, new, confirm, path=None):
+    db_file = init_users(path)
+    with sqlite3.connect(db_file) as conn:
+        row = conn.execute('SELECT password_hash FROM users WHERE id = ?', (user_id,)).fetchone()
+        if row is None or not check_password_hash(row[0], current or ''):
+            raise ValueError('Your current password is not correct.')
+        if len(new or '') < MIN_PASSWORD_LENGTH:
+            raise ValueError(f'Password must be at least {MIN_PASSWORD_LENGTH} characters.')
+        if new != confirm:
+            raise ValueError('The two passwords do not match.')
+        conn.execute('UPDATE users SET password_hash = ? WHERE id = ?',
+                     (generate_password_hash(new), user_id))
+
+
+def delete_user(user_id, password, path=None):
+    db_file = init_users(path)
+    with sqlite3.connect(db_file) as conn:
+        row = conn.execute('SELECT password_hash FROM users WHERE id = ?', (user_id,)).fetchone()
+        if row is None or not check_password_hash(row[0], password or ''):
+            raise ValueError('Your password is not correct.')
+        conn.execute('DELETE FROM predictions WHERE user_id = ?', (user_id,))
+        conn.execute('DELETE FROM users WHERE id = ?', (user_id,))
