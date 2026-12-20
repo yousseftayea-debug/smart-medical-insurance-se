@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% from '_customer_fields.html' import customer_fields %}
+{% block title %}Compare · Smart Medical Insurance{% endblock %}
+{% block content %}
+<h1>Compare two profiles</h1>
+<p class="muted">Change a few details between A and B to see how the estimate moves.</p>
+<form method="post">
+  <div class="two-col even">
+    <fieldset class="panel stack"><legend>Scenario A</legend>{{ customer_fields('a_', a) }}</fieldset>
+    <fieldset class="panel stack"><legend>Scenario B</legend>{{ customer_fields('b_', b) }}</fieldset>
+  </div>
+  <button type="submit" class="primary">Compare scenarios</button>
+</form>
+{% if result %}
+  <section class="compare-result" aria-live="polite">
+    <table class="compact">
+      <thead><tr><th>Scenario</th><th class="num">Estimate ($)</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td class="num">{{ '{:,.2f}'.format(result.charges_a) }}</td></tr>
+        <tr><td>B</td><td class="num">{{ '{:,.2f}'.format(result.charges_b) }}</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      {% if result.difference|abs < 0.005 %}
+        <p><strong>The two scenarios have the same estimate.</strong></p>
+      {% else %}
+        <p><strong>Scenario B is ${{ '{:,.2f}'.format(result.difference|abs) }}{% if result.percent_change is not none %} ({{ '%.1f'|format(result.percent_change|abs) }}%){% endif %}
+          {{ 'higher' if result.difference > 0 else 'lower' }} than Scenario A.</strong></p>
+      {% endif %}
+      <p>{{ result.changes }}</p>
+      <p class="muted">Model estimates for hypothetical cases, not insurance quotes or proof of a medical cause.</p>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
