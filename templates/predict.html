@@ -15,6 +15,15 @@
       <p class="slip-profile"><strong>Profile used:</strong>
         age {{ result.customer.age }}, {{ result.customer.sex }}, BMI {{ '%.1f'|format(result.customer.bmi) }},
         {{ result.customer.children }} children, smoker: {{ result.customer.smoker }}, region: {{ result.customer.region }}</p>
+      {% if result.similar.count %}
+        <div class="similar">
+          <p><strong>Real people like this in the data</strong></p>
+          <p>{{ result.similar.count }} people aged {{ result.similar.age_low }} to {{ result.similar.age_high }}
+             with smoker: {{ result.similar.smoker }} paid on average
+             <strong>${{ '{:,.0f}'.format(result.similar.average) }}</strong> a year.</p>
+          <p class="muted">From insurance.csv, the data the model learned from.</p>
+        </div>
+      {% endif %}
       {% if result.what_ifs %}
         <div class="what-ifs">
           <p><strong>What changes this estimate</strong></p>
