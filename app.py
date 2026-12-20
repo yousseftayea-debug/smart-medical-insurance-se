@@ -22,10 +22,11 @@ def create_app(test_config=None):
         app.config.update(test_config)
     init_users(app.config['DATABASE'])
 
-    from routes import auth, history, predict
+    from routes import auth, compare, history, predict
     app.register_blueprint(auth.bp)
     app.register_blueprint(predict.bp)
     app.register_blueprint(history.bp)
+    app.register_blueprint(compare.bp)
     return app
 
 
