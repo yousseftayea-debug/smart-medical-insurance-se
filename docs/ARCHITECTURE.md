@@ -1,5 +1,7 @@
 # Phase 1 architecture (simple version)
 
+> Phase 1 (Gradio) version. The current Phase 2 architecture is in [TECHNICAL.md](TECHNICAL.md).
+
 ```mermaid
 flowchart TD
     U[User in browser] --> G[Gradio UI - app.py]
