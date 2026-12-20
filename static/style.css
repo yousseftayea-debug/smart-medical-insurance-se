@@ -1,5 +1,4 @@
-/* Smart Medical Insurance — one stylesheet for every page (owner: Youssef).
-   Palette: pharmacy-label green on a cool off-white; red only for the smoker mark. */
+/* Smart Medical Insurance */
 :root {
   --paper: #F4F7F6;
   --surface: #FFFFFF;
@@ -72,7 +71,7 @@ button.primary:hover { background: var(--green-dark); }
 .narrow { max-width: 440px; }
 .title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 
-/* Estimate slip: the one memorable element */
+/* Estimate */
 .slip { background: var(--surface); border: 1px solid var(--rule); border-left: 6px solid var(--green); border-radius: var(--radius); padding: 26px 28px 20px; }
 .slip p { margin: 0; }
 .slip-label { color: var(--muted); }
@@ -119,11 +118,21 @@ table.compact { background: var(--surface); border: 1px solid var(--rule); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* What-ifs under the estimate (Youssef, Phase 2) */
+/* What-ifs */
 .what-ifs { border-top: 1px dashed #C3CFCB; padding-top: 12px; margin-bottom: 8px; }
 .what-ifs p { margin: 0 0 4px; }
 .what-ifs ul { margin: 0 0 6px; padding-left: 20px; }
 
-/* Real people like this (Youssef, Phase 2) */
+/* Account and history actions (Sherif, Phase 2) */
+h2 { font-size: 1.25rem; margin: 28px 0 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions form { margin: 0; }
+td form { margin: 0; }
+button.danger { background: var(--surface); border-color: var(--red); color: var(--red); }
+button.danger:hover { background: var(--red); color: #FFFFFF; }
+.who { text-decoration: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Similar people */
 .similar { border-top: 1px dashed #C3CFCB; padding-top: 12px; margin-bottom: 8px; }
 .similar p { margin: 0 0 4px; }
