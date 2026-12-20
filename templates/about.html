@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}About the model · Smart Medical Insurance{% endblock %}
+{% block content %}
+<section class="narrow wide-text">
+  <h1>About the model</h1>
+  <p>The estimates come from a <strong>{{ info.MODEL_NAME }}</strong> model trained in our Machine Learning course.
+     The website loads the saved model; it never retrains it.</p>
+
+  <h2>Data</h2>
+  <p>{{ info.DATASET }}. After removing {{ 1338 - info.ROWS_AFTER_CLEANING }} duplicate row,
+     {{ info.TRAIN_ROWS }} rows were used to train the model and {{ info.TEST_ROWS }} were kept aside to test it.</p>
+
+  <h2>How accurate it is</h2>
+  <dl class="stats three">
+    <div><dt>R² on test data</dt><dd>{{ '%.3f'|format(info.TEST_R2) }}</dd></div>
+    <div><dt>Average error (MAE)</dt><dd>${{ '{:,.0f}'.format(info.TEST_MAE) }}</dd></div>
+    <div><dt>RMSE</dt><dd>${{ '{:,.0f}'.format(info.TEST_RMSE) }}</dd></div>
+  </dl>
+  <p class="muted">R² {{ '%.3f'|format(info.TEST_R2) }} means the model explains about {{ (info.TEST_R2 * 100)|round|int }}% of the differences in charges
+     between people it had never seen. On average its estimate is about ${{ '{:,.0f}'.format(info.TEST_MAE) }} away from the real value.</p>
+
+  <h2>Limits</h2>
+  <ul>{% for item in info.LIMITATIONS %}<li>{{ item }}</li>{% endfor %}</ul>
+  <p><strong>The estimates are for learning only. They are not insurance prices or medical advice.</strong></p>
+</section>
+{% endblock %}

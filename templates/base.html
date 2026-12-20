@@ -18,6 +18,7 @@
           <a href="{{ url_for('history.index') }}" {% if request.endpoint == 'history.index' %}aria-current="page"{% endif %}>History</a>
           <a href="{{ url_for('compare.index') }}" {% if request.endpoint == 'compare.index' %}aria-current="page"{% endif %}>Compare</a>
           <a href="{{ url_for('dashboard.index') }}" {% if request.endpoint == 'dashboard.index' %}aria-current="page"{% endif %}>Dashboard</a>
+          <a href="{{ url_for('about.index') }}" {% if request.endpoint == 'about.index' %}aria-current="page"{% endif %}>About the model</a>
           <form method="post" action="{{ url_for('auth.logout') }}" class="logout">
             <a class="who" href="{{ url_for('account.index') }}" {% if request.endpoint == 'account.index' %}aria-current="page"{% endif %}>{{ g.user.username }}</a>
             <button type="submit" class="link-button">Log out</button>
@@ -25,7 +26,8 @@
         {% else %}
           <a href="{{ url_for('auth.login') }}" {% if request.endpoint == 'auth.login' %}aria-current="page"{% endif %}>Log in</a>
           <a href="{{ url_for('auth.register') }}" {% if request.endpoint == 'auth.register' %}aria-current="page"{% endif %}>Create account</a>
-        {% endif %}
+        <a href="{{ url_for('about.index') }}" {% if request.endpoint == 'about.index' %}aria-current="page"{% endif %}>About the model</a>
+          {% endif %}
       </nav>
     </div>
   </header>
