@@ -1,0 +1,19 @@
+# Scrum notes — Phase 2
+
+Each entry records what really happened. Format per member: Done / Next / Blocked by.
+Dates and pull requests below come from the GitHub history of this repository.
+
+## 2026-12-20 — Sprint "M3 - Phase 2" starts
+
+- Milestone `M3 - Phase 2` and issues #19–#26 created: two features per member, merged in a fixed order (steps 1–8).
+- Youssef: Done: PR #18 (Flask + Estimate page, #19) merged after Sherif's review. Next: feature 2 (#23). Blocked by: steps 2–4.
+- Sherif: Done: reviewed PR #18; PR #27 (login and per-user history, #20) merged. Next: #24. Blocked by: steps 3–5.
+- Ahmed: Done: PR #28 (Compare page, #21) merged. Next: #25. Blocked by: step 6.
+- Mahmoud: Done: PR #29 (dashboard, #22, fixes #12) merged after Youssef's review. Next: #26. Blocked by: step 7.
+
+## 2026-12-21
+
+- Youssef: Done: PR #30 (similar people, #23) merged after Sherif's review; SRS draft written. Next: deployment and README after step 8. Blocked by: hosting needs a payment card (Render); looking at a free option.
+- Sherif: Done: … Next: … Blocked by: …
+- Ahmed: Done: … Next: … Blocked by: …
+- Mahmoud: Done: … Next: … Blocked by: …
