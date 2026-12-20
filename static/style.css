@@ -136,3 +136,6 @@ button.danger:hover { background: var(--red); color: #FFFFFF; }
 /* Similar people */
 .similar { border-top: 1px dashed #C3CFCB; padding-top: 12px; margin-bottom: 8px; }
 .similar p { margin: 0 0 4px; }
+/* About page (Ahmed, Phase 2) */
+.wide-text { max-width: 70ch; }
+.stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
