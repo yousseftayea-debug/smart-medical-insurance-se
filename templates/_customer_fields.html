@@ -1,0 +1,32 @@
+{# Shared form fields for one customer profile (Youssef). prefix: '' or 'a_' / 'b_' #}
+{% macro val(v, key, default) %}{{ default if v.get(key) is none or v.get(key) == '' else v.get(key) }}{% endmacro %}
+{% macro customer_fields(prefix='', v={}) %}
+  <label>Age
+    <input type="number" name="{{ prefix }}age" min="18" max="64" step="1" required value="{{ val(v, 'age', 35) }}">
+  </label>
+  <fieldset>
+    <legend>Sex</legend>
+    {% for option in ['female', 'male'] %}
+      <label class="choice"><input type="radio" name="{{ prefix }}sex" value="{{ option }}" {% if val(v, 'sex', 'male')|trim == option %}checked{% endif %}> {{ option }}</label>
+    {% endfor %}
+  </fieldset>
+  <label>BMI
+    <input type="number" name="{{ prefix }}bmi" min="16" max="54" step="0.1" required value="{{ val(v, 'bmi', 28.5) }}">
+  </label>
+  <label>Number of children
+    <input type="number" name="{{ prefix }}children" min="0" max="5" step="1" required value="{{ val(v, 'children', 1) }}">
+  </label>
+  <fieldset>
+    <legend>Smoker</legend>
+    {% for option in ['no', 'yes'] %}
+      <label class="choice"><input type="radio" name="{{ prefix }}smoker" value="{{ option }}" {% if val(v, 'smoker', 'no')|trim == option %}checked{% endif %}> {{ option }}</label>
+    {% endfor %}
+  </fieldset>
+  <label>Region
+    <select name="{{ prefix }}region">
+      {% for option in ['northeast', 'northwest', 'southeast', 'southwest'] %}
+        <option value="{{ option }}" {% if val(v, 'region', 'southeast')|trim == option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select>
+  </label>
+{% endmacro %}

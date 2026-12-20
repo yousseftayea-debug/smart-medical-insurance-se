@@ -1,6 +1,6 @@
 import pytest
 
-from insurance_app.predictor import format_customer_summary, load_model, predict, validate_customer
+from insurance_app.predictor import explain_estimate, format_customer_summary, load_model, predict, validate_customer
 
 
 @pytest.fixture
@@ -50,3 +50,14 @@ def test_format_customer_summary_rejects_invalid_age(example):
     example['age'] = -1
     with pytest.raises(ValueError, match='Age'):
         format_customer_summary(example)
+
+
+def test_explain_estimate_for_smoker_with_high_bmi(example):
+    items = explain_estimate(dict(example, smoker='yes', bmi=30))
+    labels = [item['label'] for item in items]
+    assert labels == ['If this person did not smoke', 'If BMI were 24.9']
+    assert items[0]['difference'] < 0  # not smoking lowers the estimate
+
+
+def test_explain_estimate_empty_for_non_smoker_with_normal_bmi(example):
+    assert explain_estimate(dict(example, bmi=22.0)) == []

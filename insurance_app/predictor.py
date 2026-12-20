@@ -83,3 +83,27 @@ def predict(customer):
         raise ValueError('The model returned an invalid prediction.')
     # Medical charges cannot be below zero. This is a demo UI safeguard.
     return max(0.0, result)
+
+
+HEALTHY_BMI_LIMIT = 24.9  # upper end of the WHO "normal weight" BMI range
+
+
+def explain_estimate(customer):
+    """Phase 2 (Youssef): simple what-ifs that show what moves this estimate.
+
+    Each item re-runs the same model with ONE input changed. The model has
+    interactions (degree 2), so the items are not meant to add up, and they
+    are model behaviour, not medical advice.
+    """
+    valid = validate_customer(**customer)
+    base = predict(valid)
+    what_ifs = []
+    if valid['smoker'] == 'yes':
+        what_ifs.append(('If this person did not smoke', dict(valid, smoker='no')))
+    if valid['bmi'] > HEALTHY_BMI_LIMIT:
+        what_ifs.append((f'If BMI were {HEALTHY_BMI_LIMIT}', dict(valid, bmi=HEALTHY_BMI_LIMIT)))
+    items = []
+    for label, changed in what_ifs:
+        estimate = predict(changed)
+        items.append({'label': label, 'estimate': estimate, 'difference': estimate - base})
+    return items
