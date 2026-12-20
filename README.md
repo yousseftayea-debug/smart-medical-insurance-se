@@ -1,117 +1,80 @@
 # Smart Medical Insurance Prediction System
 
-**Software Engineering — Phase 1 (Working Demo & GitHub Collaboration)**
+**CSCI313 Software Engineering — Phase 2 (Flask web app)**
 
-## Team
+A Flask website that estimates a person's yearly medical charges from six inputs, using a Polynomial Regression model trained earlier in our Machine Learning course. Registered users keep their own history, compare profiles and see a personal dashboard.
 
-| Team member | Planned feature ownership |
-| --- | --- |
-| يوسف طايع (Youssef Tayeaa) | Prediction, validation, integration coordination |
-| شريف ياسر (Sherif Yasser) | SQLite database and prediction history |
-| أحمد علي (Ahmed Ali) | Two-scenario comparison tool |
-| محمود عاطف (Mahmoud Atef) | Dashboard and statistics |
+> Educational estimates from public US data. Not real insurance premiums and not medical advice. Use made-up profiles only.
 
-**Important:** This table is the *planned allocation of work*. Actual contributions must be made by each student in their own GitHub account, using feature branches and pull requests. The prepared project files do not, by themselves, prove individual contributions.
+## Team and features
 
-## Project idea
+Each member built two features, each on its own branch and pull request, merged into `main` in this order.
 
-The system estimates yearly medical insurance charges using a trained Machine Learning model. The first version was a simple prediction form. For the Software Engineering group project, we are turning it into an application with four working features:
+| Step | Feature | Owner | Issue | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Move to Flask, Estimate page with what-ifs | Youssef Tayea (`yousseftayea-debug`) | #19 | Merged (PR #18) |
+| 2 | Register, log in, log out, per-user history and CSV | Sherif Yasser (`sherif311`) | #20 | Merged (PR #27) |
+| 3 | Compare two profiles | Ahmed Ali (`1AhmedAli1`) | #21 | Merged (PR #28) |
+| 4 | Per-user dashboard; fix the 1,000-row limit | Mahmoud Atef (`Mxahmoud`) | #22, #12 | Merged (PR #29) |
+| 5 | Real people like this in the data | Youssef Tayea | #23 | Merged (PR #30) |
+| 6 | Account page, delete one / all estimates | Sherif Yasser | #24 | In progress |
+| 7 | About the model page | Ahmed Ali | #25 | Waiting for step 6 |
+| 8 | Typical range under each estimate | Mahmoud Atef | #26 | Waiting for step 7 |
 
-1. **Prediction:** Enter age, sex, BMI, children, smoker status and region; validate the inputs; estimate yearly charges; save the result.
-2. **History:** View the latest saved estimates in a local SQLite database.
-3. **Comparison:** Compare two hypothetical profiles, showing both predictions and their difference.
-4. **Dashboard:** Display the number and average of saved predictions, summary statistics and a chart by region.
+## Run it locally
 
-The existing Polynomial Regression model comes from our earlier Machine Learning exercise. We are reusing it as a technical component, rather than claiming the entire model was newly developed for this course. Instructor approval should be obtained for reuse of earlier coursework.
-
-## Technologies
-
-- Python 3.11+
-- Gradio 6.5.1 (web interface)
-- Scikit-learn 1.8 (saved regression model)
-- SQLite (local development database)
-- Pandas and Matplotlib
-- Pytest (basic automated tests)
-- GitHub Issues, GitHub Projects, feature branches and pull requests for team collaboration
-
-## Running the app
-
-Extract the ZIP, open a terminal **in this folder**, then:
+Python 3.11 is recommended (the saved model needs scikit-learn 1.8.0).
 
 ```bash
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open the localhost URL displayed in the terminal, usually **http://127.0.0.1:7860**.
+Open http://127.0.0.1:5000, register an account, then log in. On Windows use `py` instead of `python`.
 
-To run the tests:
+The app creates `data/predictions.db` (SQLite) on first start. This file is not tracked by Git.
+
+## Run the tests
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest
+python -m pytest -q
 ```
 
-On Windows, replace `python` with `py` if necessary.
+GitHub Actions (`.github/workflows/python-tests.yml`) runs the same suite on every push and pull request.
 
-The app automatically creates `data/predictions.db` on first launch. This local database is **not** tracked on GitHub.
-
-## How to demonstrate Phase 1
-
-1. Open **Predict**, change the customer profile and click **Predict & save**.
-2. Open **History**, click **Refresh history**, and show that the new record appears.
-3. Open **Compare**, enter two different cases and click **Compare scenarios**.
-4. Open **Dashboard**, click **Refresh statistics**, and show the counters and chart.
-5. Open the GitHub repository and show **Issues**, **Projects**, individual **branches**, meaningful **commits**, and **merged PRs from each member**.
-
-A full script is in [`docs/DEMO_SCRIPT_AR.md`](docs/DEMO_SCRIPT_AR.md).
-
-## Phase 1 deliverables and evidence
-
-| Requirement from the teaching assistant | Where to demonstrate it |
-| --- | --- |
-| Working implementation/demo | `app.py`, four Gradio tabs and test run |
-| GitHub Issues | Issues created from `docs/ISSUES_TO_CREATE.md` |
-| GitHub Projects and scheduling | Board, backlog, assignees, `Todo / In Progress / Done`, priority, due date, estimates and milestones |
-| Each team member contributes code | Actual commits and PRs made from the student's own GitHub account |
-| Clear commit messages | Examples in `docs/GITHUB_WORKFLOW_AR.md` |
-| Feature / bug-fix branches | Four feature branches plus any `fix/...` branches |
-| Clean merging practices | PR reviews and merges into `main` |
-| GitHub Actions (required in Phase 1) | `.github/workflows/python-tests.yml` with a successful hosted Actions run on push and PR |
-
-**Not automatically completed by downloading this ZIP:** team registration/invitations, live Issues/Project board, GitHub Actions cloud runs, real individual commits/reviews/PRs. These need your GitHub accounts. The latest Phase 1 message explicitly requires automated testing via GitHub Actions. **Persistent live deployment** remains a Phase 2 requirement from the earlier message, not a requirement stated in the latest Phase 1 message.
-
-## Directory structure
+## Project structure
 
 ```text
-app.py                                Gradio user interface and integration
-insurance_app/predictor.py            Prediction and validation
-insurance_app/storage.py              Database and history
-insurance_app/comparison.py           Scenario comparison
-insurance_app/analytics.py            Summary metrics and chart
-best_insurance_model.joblib            Previously trained model
-insurance.csv                         Original coursework dataset
-Task1_Insurance_Regression_COMPLETED.ipynb   Original ML notebook
-requirements.txt                      App dependencies
-requirements-dev.txt                  Testing dependencies
-tests/                                Unit and integration tests
-docs/                                 Backlog, team plan, demo, workflow
-.github/ISSUE_TEMPLATE/               GitHub issue templates
-.github/workflows/python-tests.yml    CI tests on pushes and PRs
-docs/PHASE1_SCHEDULE.csv              Task priority, due dates, estimates, owners
+app.py                     Flask application factory (create_app) and blueprint registration
+routes/                    One file per page: predict, auth, history, compare, dashboard, ...
+templates/                 HTML templates; base.html is the shared layout
+static/style.css           The one stylesheet
+insurance_app/predictor.py Input validation, model prediction and what-ifs
+insurance_app/similar.py   Real charges of similar people in insurance.csv
+insurance_app/storage.py   SQLite storage for estimates
+insurance_app/users.py     User accounts with salted password hashes
+insurance_app/analytics.py Dashboard summary (SQL) and charts
+insurance_app/comparison.py Compare two profiles
+best_insurance_model.joblib The model trained in the ML course (loaded, never retrained)
+insurance.csv              The public dataset the model was trained on
+tests/                     Pytest unit and page tests
+docs/                      Planning, Scrum notes and design documents
 ```
 
-## Data, model, and limitations
+## Documents
 
-The included `insurance.csv` is the public example dataset used in the earlier ML task. The target is `charges`. The model was fitted previously using an 80/20 split and cross-validation on the training portion; **this group project loads the saved model and does not retrain it on test data**.
+- Software Requirements Specification (SRS): shared by the team, to be added as `docs/SRS.md`
+- Scrum notes: [`docs/SCRUM_NOTES.md`](docs/SCRUM_NOTES.md)
+- Phase 1 architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 
-The charges are estimates in the dataset's dollars, **not official insurance premiums**, medical advice or real insurance quotes. Hypothetical comparisons show model differences, not cause and effect. Use made-up profiles only. We have not implemented authentication; history is shared locally by anyone using the demo instance.
+## Deployment
 
-## What remains for Phase 2
+Planned after step 8 is merged. The live link will be added here.
 
-Comprehensive testing, full SRS, the UML/architectural diagrams covered in lectures, full Scrum documentation, a deployment-capable CI/CD pipeline (beyond Phase 1 test-only CI), and a persistent live deployment. The group's Phase 2 design and hosting need to be decided separately.
+## Limitations
 
-
-## Phase 1 GitHub collaboration requirements (Nov 2026 update)
-
-This package now includes `.github/workflows/python-tests.yml`, running pytest on pushes and pull requests. It is not proof of a live GitHub Actions run. The team must create the GitHub Projects board and real Issues, Milestones, assignments, Priority / Due date / Estimate fields, personal feature-branch commits and reviewed PRs. See `README_AR_START_HERE.md` and `docs/00_GITHUB_DESKTOP_STEP_BY_STEP_AR.md` for beginner instructions.
+- The model was trained on a public US dataset; estimates do not reflect Egyptian or current prices.
+- The model uses sex as an input, which real US health insurance pricing may not do (ACA).
+- What-ifs come from a model with interaction terms, so their differences do not add up and do not show cause and effect.
+- SQLite is a single local file; a hosted version needs persistent storage.
