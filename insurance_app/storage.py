@@ -37,29 +37,33 @@ def init_db(path=None):
                 children INTEGER NOT NULL,
                 smoker TEXT NOT NULL,
                 region TEXT NOT NULL,
-                predicted_charges REAL NOT NULL
+                predicted_charges REAL NOT NULL,
+                user_id INTEGER
             )
         ''')
+        columns = [row[1] for row in conn.execute('PRAGMA table_info(predictions)')]
+        if 'user_id' not in columns:  # databases created before Phase 2
+            conn.execute('ALTER TABLE predictions ADD COLUMN user_id INTEGER')
     return db_file
 
 
-def save_prediction(customer, charges, path=None):
+def save_prediction(customer, charges, path=None, user_id=None):
     """Save one prediction. SQL placeholders keep input separate from SQL."""
     db_file = init_db(path)
     with sqlite3.connect(db_file) as conn:
         cur = conn.execute('''
             INSERT INTO predictions
-              (age, sex, bmi, children, smoker, region, predicted_charges)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+              (age, sex, bmi, children, smoker, region, predicted_charges, user_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ''', (
             customer['age'], customer['sex'], customer['bmi'],
             customer['children'], customer['smoker'], customer['region'],
-            float(charges),
+            float(charges), user_id,
         ))
         return cur.lastrowid
 
 
-def get_history(limit=200, path=None):
+def get_history(limit=200, path=None, user_id=None):
     """Return the newest predictions first, as a list of dictionaries."""
     db_file = init_db(path)
     count = int(limit)
@@ -67,27 +71,37 @@ def get_history(limit=200, path=None):
         raise ValueError('History limit must be between 1 and 1000.')
     with sqlite3.connect(db_file) as conn:
         conn.row_factory = sqlite3.Row
-        results = conn.execute('''
-            SELECT id, created_at, age, sex, bmi, children, smoker,
-                   region, predicted_charges
-            FROM predictions ORDER BY id DESC LIMIT ?
-        ''', (count,)).fetchall()
+        if user_id is None:
+            results = conn.execute('''
+                SELECT id, created_at, age, sex, bmi, children, smoker,
+                       region, predicted_charges
+                FROM predictions ORDER BY id DESC LIMIT ?
+            ''', (count,)).fetchall()
+        else:
+            results = conn.execute('''
+                SELECT id, created_at, age, sex, bmi, children, smoker,
+                       region, predicted_charges
+                FROM predictions WHERE user_id = ? ORDER BY id DESC LIMIT ?
+            ''', (user_id, count)).fetchall()
     return [dict(row) for row in results]
 
 
-def count_predictions(path=None):
+def count_predictions(path=None, user_id=None):
     db_file = init_db(path)
     with sqlite3.connect(db_file) as conn:
-        return conn.execute('SELECT COUNT(*) FROM predictions').fetchone()[0]
+        if user_id is None:
+            return conn.execute('SELECT COUNT(*) FROM predictions').fetchone()[0]
+        return conn.execute('SELECT COUNT(*) FROM predictions WHERE user_id = ?',
+                            (user_id,)).fetchone()[0]
 
 
-def export_history_csv(output_path=None, limit=1000, path=None):
+def export_history_csv(output_path=None, limit=1000, path=None, user_id=None):
     """Write recent predictions (newest first) to a CSV file and return its path.
 
     Raises ValueError when there is nothing to export, so the UI can show
     a clear message instead of an empty download.
     """
-    records = get_history(limit=limit, path=path)
+    records = get_history(limit=limit, path=path, user_id=user_id)
     if not records:
         raise ValueError('No saved predictions to export yet. Make a prediction first.')
     out_file = Path(output_path) if output_path is not None else (
