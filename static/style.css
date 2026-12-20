@@ -123,3 +123,7 @@ table.compact { background: var(--surface); border: 1px solid var(--rule); }
 .what-ifs { border-top: 1px dashed #C3CFCB; padding-top: 12px; margin-bottom: 8px; }
 .what-ifs p { margin: 0 0 4px; }
 .what-ifs ul { margin: 0 0 6px; padding-left: 20px; }
+
+/* Real people like this (Youssef, Phase 2) */
+.similar { border-top: 1px dashed #C3CFCB; padding-top: 12px; margin-bottom: 8px; }
+.similar p { margin: 0 0 4px; }
