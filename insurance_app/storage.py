@@ -112,3 +112,17 @@ def export_history_csv(output_path=None, limit=1000, path=None, user_id=None):
         writer.writeheader()
         writer.writerows(records)
     return out_file
+def delete_prediction(prediction_id, user_id, path=None):
+    """Delete one saved prediction belonging to this user."""
+    db_file = init_db(path)
+    with sqlite3.connect(db_file) as conn:
+        cur = conn.execute('DELETE FROM predictions WHERE id = ? AND user_id = ?',
+                           (prediction_id, user_id))
+        return cur.rowcount == 1
+
+
+def clear_history(user_id, path=None):
+    """Delete all saved predictions of one user."""
+    db_file = init_db(path)
+    with sqlite3.connect(db_file) as conn:
+        return conn.execute('DELETE FROM predictions WHERE user_id = ?', (user_id,)).rowcount
