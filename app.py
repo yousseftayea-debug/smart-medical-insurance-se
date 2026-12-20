@@ -7,7 +7,8 @@ import os
 
 from flask import Flask
 
-from insurance_app.storage import database_path, init_db
+from insurance_app.storage import database_path
+from insurance_app.users import init_users
 
 
 def create_app(test_config=None):
@@ -19,10 +20,12 @@ def create_app(test_config=None):
     )
     if test_config:
         app.config.update(test_config)
-    init_db(app.config['DATABASE'])
+    init_users(app.config['DATABASE'])
 
-    from routes import predict
+    from routes import auth, history, predict
+    app.register_blueprint(auth.bp)
     app.register_blueprint(predict.bp)
+    app.register_blueprint(history.bp)
     return app
 
 

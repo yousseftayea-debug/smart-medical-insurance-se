@@ -13,7 +13,17 @@
     <div class="wrap header-row">
       <a class="brand" href="{{ url_for('predict.index') }}">Smart Medical Insurance</a>
       <nav aria-label="Main">
+        {% if g.user %}
           <a href="{{ url_for('predict.index') }}" {% if request.endpoint == 'predict.index' %}aria-current="page"{% endif %}>Estimate</a>
+          <a href="{{ url_for('history.index') }}" {% if request.endpoint == 'history.index' %}aria-current="page"{% endif %}>History</a>
+          <form method="post" action="{{ url_for('auth.logout') }}" class="logout">
+            <span class="who">{{ g.user.username }}</span>
+            <button type="submit" class="link-button">Log out</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}" {% if request.endpoint == 'auth.login' %}aria-current="page"{% endif %}>Log in</a>
+          <a href="{{ url_for('auth.register') }}" {% if request.endpoint == 'auth.register' %}aria-current="page"{% endif %}>Create account</a>
+        {% endif %}
       </nav>
     </div>
   </header>

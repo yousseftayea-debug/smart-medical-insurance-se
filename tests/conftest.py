@@ -14,9 +14,14 @@ def client(app):
     return app.test_client()
 
 
+def register_and_login(client, username='sara', password='secret123'):
+    client.post('/register', data={'username': username, 'password': password, 'confirm': password})
+    return client.post('/login', data={'username': username, 'password': password})
+
+
 @pytest.fixture
 def logged_in(client):
-    """No accounts yet in this stage; Sherif's login PR makes this log in for real."""
+    register_and_login(client)
     return client
 
 
