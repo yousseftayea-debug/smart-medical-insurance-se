@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Medical Insurance{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="{{ url_for('predict.index') }}">Smart Medical Insurance</a>
+      <nav aria-label="Main">
+          <a href="{{ url_for('predict.index') }}" {% if request.endpoint == 'predict.index' %}aria-current="page"{% endif %}>Estimate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<p class="flash" role="alert">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="wrap site-footer">
+    Educational estimates from a model trained in the ML course, using public US data.
+    Not real premiums or medical advice. Use sample profiles only.
+  </footer>
+</body>
+</html>
