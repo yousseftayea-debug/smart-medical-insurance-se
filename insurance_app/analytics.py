@@ -46,7 +46,7 @@ def make_region_chart(summary):
         ax.set_yticks([])
     else:
         amounts = [summary['by_region'][region] for region in regions]
-        ax.bar(regions, amounts, color='#277DA1')
+        ax.bar(regions, amounts, color='#1E6B57')
         ax.set_ylabel('Average predicted charges ($)')
         ax.tick_params(axis='x', labelrotation=15)
     ax.set_title('Average estimate by region (saved demo predictions)')
@@ -66,7 +66,7 @@ def make_smoker_chart(summary):
         ax.set_yticks([])
     else:
         labels = [f'smoker: {status}' for status in groups]
-        ax.bar(labels, list(groups.values()), color='#F94144')
+        ax.bar(labels, list(groups.values()), color=['#A8213A' if s == 'yes' else '#7FA89A' for s in groups])
         ax.set_ylabel('Average predicted charges ($)')
     ax.set_title('Average estimate by smoking status (saved demo predictions)')
     fig.tight_layout()
