@@ -3,15 +3,24 @@
 {% block content %}
 <div class="title-row">
   <h1>Your saved estimates</h1>
-  {% if records %}<a class="button" href="{{ url_for('history.download') }}">Download as CSV</a>{% endif %}
+  {% if records %}
+    <div class="actions">
+      <a class="button" href="{{ url_for('history.download') }}">Download as CSV</a>
+      <form method="post" action="{{ url_for('history.clear') }}" onsubmit="return confirm('Delete all your saved estimates?');">
+        <button type="submit" class="danger">Delete all</button>
+      </form>
+    </div>
+  {% endif %}
 </div>
 {% if records %}
   <div class="table-wrap">
     <table>
-      <thead><tr><th>#</th><th>Saved (UTC)</th><th>Age</th><th>Sex</th><th>BMI</th><th>Children</th><th>Smoker</th><th>Region</th><th class="num">Estimate ($)</th></tr></thead>
+      <thead><tr><th>#</th><th>Saved (UTC)</th><th>Age</th><th>Sex</th><th>BMI</th><th>Children</th><th>Smoker</th><th>Region</th><th class="num">Estimate ($)</th><th><span class="visually-hidden">Delete</span></th></tr></thead>
       <tbody>
         {% for r in records %}
-          <tr><td>{{ r.id }}</td><td>{{ r.created_at }}</td><td>{{ r.age }}</td><td>{{ r.sex }}</td><td>{{ r.bmi }}</td><td>{{ r.children }}</td><td>{{ r.smoker }}</td><td>{{ r.region }}</td><td class="num">{{ '{:,.2f}'.format(r.predicted_charges) }}</td></tr>
+          <tr><td>{{ r.id }}</td><td>{{ r.created_at }}</td><td>{{ r.age }}</td><td>{{ r.sex }}</td><td>{{ r.bmi }}</td><td>{{ r.children }}</td><td>{{ r.smoker }}</td><td>{{ r.region }}</td><td class="num">{{ '{:,.2f}'.format(r.predicted_charges) }}</td>
+            <td><form method="post" action="{{ url_for('history.delete', prediction_id=r.id) }}"><button type="submit" class="link-button" aria-label="Delete estimate {{ r.id }}">Delete</button></form></td>
+          </tr>
         {% endfor %}
       </tbody>
     </table>
