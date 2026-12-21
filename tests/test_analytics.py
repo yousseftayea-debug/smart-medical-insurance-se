@@ -59,3 +59,19 @@ def test_smoker_chart_for_empty_and_filled_data(tmp_path, sample):
     filled = make_smoker_chart(get_summary(db))
     assert len(filled.axes[0].patches) == 2
     plt.close(filled)
+
+
+
+def test_typical_range_uses_model_error():
+    from insurance_app.analytics import typical_range
+    from insurance_app.model_info import TEST_MAE
+
+    result = typical_range(10000)
+    assert result['low'] == pytest.approx(10000 - TEST_MAE)
+    assert result['high'] == pytest.approx(10000 + TEST_MAE)
+
+
+def test_typical_range_never_below_zero():
+    from insurance_app.analytics import typical_range
+
+    assert typical_range(1000, error=2867)['low'] == 0.0

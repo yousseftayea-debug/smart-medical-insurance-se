@@ -11,6 +11,8 @@
     <section class="slip" aria-live="polite">
       <p class="slip-label">Estimated yearly charges</p>
       <p class="slip-figure">${{ '{:,.2f}'.format(result.charges) }}</p>
+      <p class="slip-range">Usually between ${{ '{:,.0f}'.format(result.range.low) }} and ${{ '{:,.0f}'.format(result.range.high) }}
+        <span class="muted">(the model is off by about ${{ '{:,.0f}'.format(result.range.error) }} on average; <a href="{{ url_for('about.index') }}">how we know</a>). This is not a statistical confidence interval.</span></p>
       {% if result.customer.smoker == 'yes' %}<p class="slip-mark">Smoker</p>{% endif %}
       <p class="slip-profile"><strong>Profile used:</strong>
         age {{ result.customer.age }}, {{ result.customer.sex }}, BMI {{ '%.1f'|format(result.customer.bmi) }},

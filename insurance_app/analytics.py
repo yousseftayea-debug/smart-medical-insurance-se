@@ -91,3 +91,13 @@ def make_smoker_chart(summary):
     ax.set_title('Average estimate by smoking status (saved demo predictions)')
     fig.tight_layout()
     return fig
+
+def typical_range(charges, error=None):
+    """Calculate a typical estimate range (Mahmoud, Phase 2)."""
+    from .model_info import TEST_MAE
+    error = TEST_MAE if error is None else error
+    return {
+        'low': max(0.0, charges - error),
+        'high': charges + error,
+        'error': error
+    }

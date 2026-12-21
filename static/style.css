@@ -139,3 +139,5 @@ button.danger:hover { background: var(--red); color: #FFFFFF; }
 /* About page (Ahmed, Phase 2) */
 .wide-text { max-width: 70ch; }
 .stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Typical range under the estimate (Mahmoud, Phase 2) */
+.slip-range { margin: 0 0 12px !important; }
