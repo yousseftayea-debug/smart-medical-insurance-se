@@ -9,7 +9,7 @@ Dates and pull requests below come from the GitHub history of this repository.
 - Youssef: Done: PR #18 (Flask + Estimate page, #19) merged after Sherif's review. Next: feature 2 (#23). Blocked by: steps 2–4.
 - Sherif: Done: reviewed PR #18; PR #27 (login and per-user history, #20) merged. Next: #24. Blocked by: steps 3–5.
 - Ahmed: Done: PR #28 (Compare page, #21) merged. Next: #25. Blocked by: step 6.
-- Mahmoud: Done: PR #29 (dashboard, #22, fixes #12) merged after Youssef's review. Next: #26. Blocked by: step 7.
+- Mahmoud: Done: PR #35 (typical range, #26) merged; reviewed Ahmed's PRs. Next: rehearse the demo for the discussion. Blocked by: nothing.
 
 ## 2026-12-21
 
