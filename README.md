@@ -17,9 +17,9 @@ Each member built two features, each on its own branch and pull request, merged 
 | 3 | Compare two profiles | Ahmed Ali (`1AhmedAli1`) | #21 | Merged (PR #28) |
 | 4 | Per-user dashboard; fix the 1,000-row limit | Mahmoud Atef (`Mxahmoud`) | #22, #12 | Merged (PR #29) |
 | 5 | Real people like this in the data | Youssef Tayea | #23 | Merged (PR #30) |
-| 6 | Account page, delete one / all estimates | Sherif Yasser | #24 | In progress |
-| 7 | About the model page | Ahmed Ali | #25 | Waiting for step 6 |
-| 8 | Typical range under each estimate | Mahmoud Atef | #26 | Waiting for step 7 |
+| 6 | Account page, delete one / all estimates | Sherif Yasser | #24 | Merged (PR #32) |
+| 7 | About the model page | Ahmed Ali | #25 | Merged (PR #34) |
+| 8 | Typical range under each estimate | Mahmoud Atef | #26 | PR #35, approved |
 
 ## Run it locally
 
@@ -47,7 +47,7 @@ GitHub Actions (`.github/workflows/python-tests.yml`) runs the same suite on eve
 
 ```text
 app.py                     Flask application factory (create_app) and blueprint registration
-routes/                    One file per page: predict, auth, history, compare, dashboard, ...
+routes/                    One file per page: predict, auth, history, account, compare, about, dashboard
 templates/                 HTML templates; base.html is the shared layout
 static/style.css           The one stylesheet
 insurance_app/predictor.py Input validation, model prediction and what-ifs
@@ -64,9 +64,10 @@ docs/                      Planning, Scrum notes and design documents
 
 ## Documents
 
-- Software Requirements Specification (SRS): shared by the team, to be added as `docs/SRS.md`
+- Software Requirements Specification: [`docs/SRS.md`](docs/SRS.md)
+- UML diagrams (use case, sequence, class, activity, state, ER, deployment): [`docs/diagrams/`](docs/diagrams/README.md)
+- Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · Technical notes: [`docs/TECHNICAL.md`](docs/TECHNICAL.md) · Milestones: [`docs/MILESTONES.md`](docs/MILESTONES.md)
 - Scrum notes: [`docs/SCRUM_NOTES.md`](docs/SCRUM_NOTES.md)
-- Phase 1 architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 
 ## Deployment
 
