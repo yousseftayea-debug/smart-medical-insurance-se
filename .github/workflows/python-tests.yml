@@ -1,4 +1,4 @@
-name: Phase 1 - Python Tests
+name: CI/CD - Test and deploy
 
 on:
   push:
@@ -35,3 +35,41 @@ jobs:
           python -m pip install -r requirements-dev.txt
       - name: Run the automated test suite
         run: python -m pytest -q
+
+  deploy:
+    name: Deploy to PythonAnywhere
+    # Runs only after the tests pass, and only for pushes to main.
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: deploy-production
+    env:
+      PA_USER: youssef8JOO
+      PA_DIR: /home/youssef8JOO/smart-medical-insurance-se
+      PA_API: https://www.pythonanywhere.com/api/v0/user/youssef8JOO
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v6
+      - name: Upload the app files
+        env:
+          PA_TOKEN: ${{ secrets.PA_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          git ls-files app.py requirements.txt best_insurance_model.joblib insurance.csv \
+            insurance_app routes templates static | while read -r f; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+              -H "Authorization: Token $PA_TOKEN" \
+              -F "content=@$f" "$PA_API/files/path$PA_DIR/$f")
+            echo "$code $f"
+            case "$code" in 200|201) ;; *) echo "Upload failed for $f"; exit 1 ;; esac
+          done
+      - name: Reload the web app
+        env:
+          PA_TOKEN: ${{ secrets.PA_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          domain=$(curl -sf -H "Authorization: Token $PA_TOKEN" "$PA_API/webapps/" \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["domain_name"])')
+          curl -sf -X POST -H "Authorization: Token $PA_TOKEN" "$PA_API/webapps/$domain/reload/"
+          echo "Deployed: https://$domain"
