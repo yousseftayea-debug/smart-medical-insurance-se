@@ -38,9 +38,9 @@ jobs:
 
   deploy:
     name: Deploy to PythonAnywhere
-    # Runs only after the tests pass, and only for pushes to main.
+    # Runs only after the tests pass: on pushes to main, or when started by hand from the Actions tab.
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency: deploy-production
