@@ -51,20 +51,38 @@ jobs:
     steps:
       - name: Get source code
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - name: Check whether app files changed
+        id: changes
+        run: |
+          if git diff --quiet HEAD~1 HEAD -- app.py requirements.txt best_insurance_model.joblib insurance.csv insurance_app routes templates static; then
+            echo "app=false" >> "$GITHUB_OUTPUT"; echo "Only docs or tests changed: nothing to deploy."
+          else
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upload the app files
+        if: steps.changes.outputs.app == 'true' || github.event_name == 'workflow_dispatch'
         env:
           PA_TOKEN: ${{ secrets.PA_API_TOKEN }}
         run: |
           set -euo pipefail
+          # PythonAnywhere limits API calls per minute: pause between files and retry on HTTP 429.
           git ls-files app.py requirements.txt best_insurance_model.joblib insurance.csv \
             insurance_app routes templates static | while read -r f; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
-              -H "Authorization: Token $PA_TOKEN" \
-              -F "content=@$f" "$PA_API/files/path$PA_DIR/$f")
+            for attempt in 1 2 3 4 5; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+                -H "Authorization: Token $PA_TOKEN" \
+                -F "content=@$f" "$PA_API/files/path$PA_DIR/$f")
+              [ "$code" != "429" ] && break
+              echo "429 rate limit on $f, waiting 30 s (attempt $attempt)"; sleep 30
+            done
             echo "$code $f"
             case "$code" in 200|201) ;; *) echo "Upload failed for $f"; exit 1 ;; esac
+            sleep 1
           done
       - name: Reload the web app
+        if: steps.changes.outputs.app == 'true' || github.event_name == 'workflow_dispatch'
         env:
           PA_TOKEN: ${{ secrets.PA_API_TOKEN }}
         run: |
